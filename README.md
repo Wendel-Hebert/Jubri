@@ -1,39 +1,39 @@
 # JuBri
 
-Online store for JuBri, a gym and activewear brand. Storefront, checkout, order tracking and an admin panel.
+Loja online da JuBri, marca de roupas fitness femininas. Vitrine, checkout, acompanhamento de pedidos e painel admin.
 
-| Doc | What it covers |
+| Documento | O que traz |
 |---|---|
-| [docs/PLAN.md](docs/PLAN.md) | Scope, phases and milestones |
-| [docs/STACK.md](docs/STACK.md) | Chosen tools and why, with costs |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design, data model, flows |
+| [docs/PLAN.md](docs/PLAN.md) | Escopo, fases e marcos |
+| [docs/STACK.md](docs/STACK.md) | Ferramentas escolhidas, motivos e custos |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Desenho do sistema, modelo de dados e fluxos |
 
-## Status
+## Situação
 
-Phase 0 (setup) in progress: the app runs locally with sample products. Not deployed yet. Phase 1 waits on the logo and brand palette.
+Esboço do front em validação: loja e admin navegáveis, com dados de exemplo guardados no navegador. Ainda sem back, login ou pagamento. Não foi publicado.
 
-## Run locally
+## Como rodar no seu computador
 
-Needs Node 24 and Docker Desktop.
+Precisa do Node 24 e do Docker Desktop.
 
 ```bash
 npm install
 cp .env.example .env.local
-npm run db:up        # Postgres in Docker, port 5433
+npm run db:up        # Postgres no Docker, porta 5433
 npm run db:migrate
-npm run db:seed      # sample products
+npm run db:seed      # produtos de exemplo
 npm run dev          # http://localhost:3000
 ```
 
-| Command | What it does |
+| Comando | O que faz |
 |---|---|
-| `npm run lint` / `npm run typecheck` | Static checks |
-| `npm run format` | Format with Prettier |
-| `npm test` | Unit tests |
-| `npm run test:e2e` | Browser tests (needs the seeded database) |
+| `npm run lint` / `npm run typecheck` | Verificações estáticas |
+| `npm run format` | Formata o código com o Prettier |
+| `npm test` | Testes unitários |
+| `npm run test:e2e` | Testes no navegador (precisa do banco com os produtos de exemplo) |
 
-## Rules
+## Regras
 
-1. Secrets never go in git. Use `.env.local` (ignored) and the hosting provider's env settings.
-2. Customer data (names, addresses, CPF) stays in the production database only.
-3. Any paid service is agreed before signing up.
+1. Segredos nunca vão para o git. Use o `.env.local` (ignorado) e as variáveis de ambiente da hospedagem.
+2. Dados de clientes (nomes, endereços, CPF) ficam só no banco de produção.
+3. Todo serviço pago é combinado antes da contratação.

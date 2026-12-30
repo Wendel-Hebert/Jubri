@@ -1,54 +1,56 @@
 # Stack
 
-Tools chosen for JuBri, why, and what they cost. Goal: one codebase, one deploy, low monthly cost for a small store.
+Ferramentas escolhidas para a JuBri, o motivo de cada uma e quanto custam. Objetivo: um só código, um só deploy e custo mensal baixo para uma loja pequena.
 
-## Core
+## Base
 
-| Layer | Choice | Why |
+| Camada | Escolha | Por quê |
 |---|---|---|
-| Framework | Next.js 16 (App Router) + TypeScript | Storefront, admin and API in one app. Server components give fast pages and good SEO. |
-| Styling | Tailwind CSS v4 + shadcn/ui | Modern look fast; brand palette goes in design tokens. |
-| Animation | Framer Motion | Smooth product cards, cart drawer, page transitions. |
-| Database | PostgreSQL (Neon) | Relational fits orders, stock and payments. Free tier to start. Local development uses Docker instead. |
-| ORM | Prisma 7 | Typed queries, migrations, seed data. Pinned to 7.10.1: Prisma 8 is a rewrite and `@prisma/client` has no 8.x release yet. |
-| Auth | Auth.js (NextAuth v5) | Email + password and Google sign-in. Roles: `CUSTOMER`, `ADMIN`. |
-| Validation | Zod | One schema for forms and API input. |
-| Forms | React Hook Form | Checkout and admin forms. |
-| Client state | Zustand | Cart (persisted in localStorage, synced to the database on login). |
-| Images | Cloudinary | Upload from admin, automatic resize and WebP. |
-| Email | Resend + React Email | Order confirmation, status updates, password reset. |
-| Hosting | Vercel | Zero config for Next.js, preview deploy per branch. |
-| Tests | Vitest (unit) + Playwright (checkout end to end) | Checkout and webhooks must not break. |
+| Framework | Next.js 16 (App Router) + TypeScript | Vitrine, admin e API em um só app. Os server components deixam as páginas rápidas e ajudam no SEO. |
+| Estilo | Tailwind CSS v4 + shadcn/ui | Visual moderno com rapidez; a paleta da marca fica nos design tokens. |
+| Paleta | Preto `#000000`, branco `#FFFFFF`, bege `#DDD0C8`, cinza `#756C68` (também é o fundo das fotos dos manequins) | Tokens em `globals.css`. Um bege mais claro e um mais escuro servem de apoio (fundos e bordas). |
+| Animação | CSS + Web Animations API | Abertura com a logo, vidro líquido e transições. Dispensa biblioteca. |
+| Fontes | Playfair Display (títulos) + Geist (textos) | A Playfair tem o mesmo contraste fino e grosso do nome na logo e é gratuita. |
+| Banco de dados | PostgreSQL (Neon) | O modelo relacional combina com pedidos, estoque e pagamentos. Plano grátis para começar. No desenvolvimento local, usamos Docker. |
+| ORM | Prisma 7 | Consultas tipadas, migrations e dados de seed. Fixado na 7.10.1: o Prisma 8 foi reescrito e o `@prisma/client` ainda não tem versão 8.x. |
+| Autenticação | Auth.js (NextAuth v5) | Login com e-mail e senha e com Google. Papéis: `CUSTOMER`, `ADMIN`. |
+| Validação | Zod | Um só schema para os formulários e para as entradas da API. |
+| Formulários | React Hook Form | Formulários do checkout e do admin. |
+| Estado no cliente | Zustand | Carrinho (salvo no localStorage e sincronizado com o banco no login). |
+| Imagens | Cloudinary | Envio pelo admin, redimensionamento automático e WebP. |
+| E-mail | Resend + React Email | Confirmação do pedido, atualizações de status e recuperação de senha. |
+| Hospedagem | Vercel | Não exige configuração para Next.js e cria um deploy de preview por branch. |
+| Testes | Vitest (unitários) + Playwright (checkout de ponta a ponta) | O checkout e os webhooks não podem quebrar. |
 
-## Brazil-specific services
+## Serviços específicos do Brasil
 
-| Need | Choice | Notes |
+| Necessidade | Escolha | Observações |
 |---|---|---|
-| Payments | Mercado Pago (Checkout Transparente / Payment Bricks) | Pix, credit card with installments ("parcelamento"), boleto. Card data never touches our server (tokenized by MP). Webhooks confirm payment. |
-| Shipping quote, labels, tracking | Melhor Envio API | Quotes Correios, Jadlog and others by CEP; buys labels; returns tracking codes. |
-| Address lookup | ViaCEP | Free. Fills street, city and state from the CEP. |
-| Invoice (NF-e) | Focus NFe or NFe.io | Issues NF-e after payment is approved. Needs the store's CNPJ, digital certificate (A1) and state registration. |
-| Maps (admin delivery view) | Leaflet + OpenStreetMap | Free. Shows delivery addresses on a map in the admin. |
+| Pagamentos | Mercado Pago (Checkout Transparente / Payment Bricks) | Pix, cartão de crédito parcelado e boleto. Os dados do cartão nunca passam pelo nosso servidor (o Mercado Pago gera um token). Webhooks confirmam o pagamento. |
+| Cálculo de frete, etiquetas e rastreio | API do Melhor Envio | Cota Correios, Jadlog e outras por CEP; compra etiquetas; devolve os códigos de rastreio. |
+| Busca de endereço | ViaCEP | Grátis. Preenche rua, cidade e estado a partir do CEP. |
+| Nota fiscal (NF-e) | Focus NFe ou NFe.io | Emite a NF-e depois que o pagamento é aprovado. Precisa do CNPJ, do certificado digital (A1) e da inscrição estadual da loja. |
+| Mapas (entregas no admin) | Leaflet + OpenStreetMap | Grátis. Mostra os endereços de entrega em um mapa no admin. |
 
-## Costs (to confirm before signing up)
+## Custos (confirmar antes de contratar)
 
-Prices change. Check each provider's page before committing.
+Os preços mudam. Confira a página de cada serviço antes de decidir.
 
-| Service | Model |
+| Serviço | Modelo de cobrança |
 |---|---|
-| Vercel | Free (Hobby) to start. Pro plan if the store needs commercial use terms. |
-| Neon | Free tier, paid when data grows. |
-| Cloudinary | Free tier covers a small catalog. |
-| Resend | Free tier covers early order volume. |
-| Mercado Pago | No monthly fee. Percentage per sale, varies by method (Pix lower, card higher, installments cost more). |
-| Melhor Envio | No monthly fee. Pays the shipping label price. |
-| Focus NFe / NFe.io | Monthly plan or per invoice. |
-| Domain (jubri.com.br) | Yearly fee at Registro.br. |
+| Vercel | Grátis (Hobby) para começar. Plano Pro se a loja precisar dos termos de uso comercial. |
+| Neon | Plano grátis; pago quando os dados crescerem. |
+| Cloudinary | O plano grátis cobre um catálogo pequeno. |
+| Resend | O plano grátis cobre o volume inicial de pedidos. |
+| Mercado Pago | Sem mensalidade. Percentual por venda, que varia conforme o meio de pagamento (Pix menor, cartão maior, parcelado custa mais). |
+| Melhor Envio | Sem mensalidade. Paga-se o valor da etiqueta de envio. |
+| Focus NFe / NFe.io | Plano mensal ou cobrança por nota. |
+| Domínio (jubri.com.br) | Taxa anual no Registro.br. |
 
-## Not chosen, and why
+## O que não foi escolhido, e por quê
 
-| Option | Reason |
+| Opção | Motivo |
 |---|---|
-| Shopify / Nuvemshop | Faster, but monthly fee and less custom. Fine fallback if the custom build stalls. |
-| Medusa.js | Powerful, but a second server to host and learn. Overkill for one small store. |
-| Stripe | Weaker for Pix and Brazilian installments than Mercado Pago. |
+| Shopify / Nuvemshop | Mais rápido, mas tem mensalidade e é menos personalizável. Boa alternativa se o desenvolvimento próprio travar. |
+| Medusa.js | Poderoso, mas é um segundo servidor para hospedar e aprender. Exagero para uma loja pequena. |
+| Stripe | Mais fraco que o Mercado Pago em Pix e no parcelamento brasileiro. |
