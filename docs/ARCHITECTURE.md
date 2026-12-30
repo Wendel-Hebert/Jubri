@@ -60,6 +60,8 @@ tests/
 
 Order status: `PENDING_PAYMENT` → `PAID` → `INVOICED` → `SHIPPED` → `DELIVERED`, or `CANCELED` / `REFUNDED`.
 
+Prices are stored as integer cents. The schema starts with the catalog models; each phase adds the models it needs.
+
 Orders copy names, prices and the address at purchase time (snapshots), so later edits never change old orders.
 
 ## Main flows

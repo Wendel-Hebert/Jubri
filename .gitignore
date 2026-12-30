@@ -8,3 +8,10 @@ playwright-report/
 .vercel
 *.log
 .DS_Store
+
+# generated
+next-env.d.ts
+*.tsbuildinfo
+src/generated/
+test-results/
+*.pem

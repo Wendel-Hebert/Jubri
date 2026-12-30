@@ -10,7 +10,27 @@ Online store for JuBri, a gym and activewear brand. Storefront, checkout, order 
 
 ## Status
 
-Planning. No code yet. Waiting on the logo and brand palette.
+Phase 0 (setup) in progress: the app runs locally with sample products. Not deployed yet. Phase 1 waits on the logo and brand palette.
+
+## Run locally
+
+Needs Node 24 and Docker Desktop.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run db:up        # Postgres in Docker, port 5433
+npm run db:migrate
+npm run db:seed      # sample products
+npm run dev          # http://localhost:3000
+```
+
+| Command | What it does |
+|---|---|
+| `npm run lint` / `npm run typecheck` | Static checks |
+| `npm run format` | Format with Prettier |
+| `npm test` | Unit tests |
+| `npm run test:e2e` | Browser tests (needs the seeded database) |
 
 ## Rules
 

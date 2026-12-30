@@ -6,11 +6,11 @@ Tools chosen for JuBri, why, and what they cost. Goal: one codebase, one deploy,
 
 | Layer | Choice | Why |
 |---|---|---|
-| Framework | Next.js 15 (App Router) + TypeScript | Storefront, admin and API in one app. Server components give fast pages and good SEO. |
+| Framework | Next.js 16 (App Router) + TypeScript | Storefront, admin and API in one app. Server components give fast pages and good SEO. |
 | Styling | Tailwind CSS v4 + shadcn/ui | Modern look fast; brand palette goes in design tokens. |
 | Animation | Framer Motion | Smooth product cards, cart drawer, page transitions. |
-| Database | PostgreSQL (Neon) | Relational fits orders, stock and payments. Free tier to start. |
-| ORM | Prisma | Typed queries, migrations, seed data. |
+| Database | PostgreSQL (Neon) | Relational fits orders, stock and payments. Free tier to start. Local development uses Docker instead. |
+| ORM | Prisma 7 | Typed queries, migrations, seed data. Pinned to 7.10.1: Prisma 8 is a rewrite and `@prisma/client` has no 8.x release yet. |
 | Auth | Auth.js (NextAuth v5) | Email + password and Google sign-in. Roles: `CUSTOMER`, `ADMIN`. |
 | Validation | Zod | One schema for forms and API input. |
 | Forms | React Hook Form | Checkout and admin forms. |
